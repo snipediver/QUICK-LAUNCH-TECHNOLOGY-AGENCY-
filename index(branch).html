@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>French Language Studio | Translation, Tutoring & Live Coaching</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #ffb380;
+      --surface-white: #ffffff;
+      --primary-ink: #18181b;
+      --text-soft: #52525b;
+      --french-blue: #2563eb;
+      --french-blue-soft: #dbeafe;
+      --french-rose: #f43f5e;
+      --french-rose-soft: #ffe4e6;
+      --mint-live: #10b981;
+      --mint-soft: #d1fae5;
+      --lavender-soft: #f3e8ff;
+      /* Fluffy layered shadows */
+      --shadow-fluffy: 0 20px 45px -12px rgba(37, 99, 235, 0.12), 0 8px 20px -8px rgba(0, 0, 0, 0.05);
+      --shadow-hover: 0 28px 55px -12px rgba(37, 99, 235, 0.2), 0 12px 24px -8px rgba(244, 63, 94, 0.08);
+      --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--primary-ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* --- Floating Ambient Background Blobs --- */
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(75px);
+      opacity: 0.65;
+      animation: floatBlob 14s ease-in-out infinite alternate;
+    }
+
+    .blob-1 {
+      width: 420px;
+      height: 420px;
+      background: var(--french-blue-soft);
+      top: -100px;
+      left: -80px;
+    }
+
+    .blob-2 {
+      width: 380px;
+      height: 380px;
+      background: var(--french-rose-soft);
+      top: 30%;
+      right: -100px;
+      animation-delay: -5s;
+    }
+
+    .blob-3 {
+      width: 450px;
+      height: 450px;
+      background: var(--lavender-soft);
+      bottom: -120px;
+      left: 20%;
+      animation-delay: -9s;
+    }
+
+    @keyframes floatBlob {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, 45px) scale(1.1); }
+    }
+
+    /* --- Floating Hamburger Button (Synced with Main Site) --- */
+    .hamburger-btn {
+      position: fixed;
+      top: 22px;
+      right: 22px;
+      z-index: 1001;
+      width: 56px;
+      height: 56px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      border-radius: 50%;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.35s var(--bounce), box-shadow 0.3s ease;
+    }
+
+    .hamburger-btn:hover {
+      transform: scale(1.1) rotate(3deg);
+      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.22);
+    }
+
+    .hamburger-btn .bar {
+      width: 24px;
+      height: 3px;
+      background-color: var(--primary-ink);
+      border-radius: 99px;
+      transition: transform 0.3s var(--bounce), opacity 0.25s ease;
+    }
+
+    .hamburger-btn.active .bar:nth-child(1) {
+      transform: translateY(8px) rotate(45deg);
+    }
+    .hamburger-btn.active .bar:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger-btn.active .bar:nth-child(3) {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+
+    /* Slide-out Fluffy Drawer */
+    .nav-drawer {
+      position: fixed;
+      top: 16px;
+      right: -320px;
+      width: 280px;
+      height: calc(100vh - 32px);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(16px);
+      border-radius: 32px;
+      z-index: 1000;
+      padding: 95px 20px 30px;
+      box-shadow: -10px 20px 50px rgba(0, 0, 0, 0.15);
+      transition: right 0.45s var(--bounce);
+    }
+
+    .nav-drawer.open {
+      right: 16px;
+    }
+
+    .nav-drawer ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .nav-drawer li a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 20px;
+      color: var(--primary-ink);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 16px;
+      border-radius: 18px;
+      transition: background-color 0.25s ease, transform 0.25s var(--bounce);
+    }
+
+    .nav-drawer li a:hover {
+      background-color: var(--french-blue-soft);
+      color: var(--french-blue);
+      transform: translateX(4px);
+    }
+
+    .nav-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(24, 24, 27, 0.35);
+      backdrop-filter: blur(4px);
+      z-index: 999;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .nav-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* --- Container & Layout --- */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* --- Live Status Pill --- */
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-white);
+      padding: 8px 18px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--primary-ink);
+      margin-bottom: 24px;
+      border: 1px solid rgba(0, 0, 0, 0.04);
+    }
+
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      background-color: var(--mint-live);
+      border-radius: 50%;
+      position: relative;
+    }
+
+    .pulse-dot::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid var(--mint-live);
+      animation: pulseRing 1.8s infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.8); opacity: 0.9; }
+      100% { transform: scale(2); opacity: 0; }
+    }
+
+    /* --- Hero Section with Visual Floating Cards --- */
+    .hero {
+      padding: 90px 0 60px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 4.8vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(120deg, var(--french-blue), var(--french-rose));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.12rem;
+      color: var(--text-soft);
+      margin-bottom: 32px;
+      max-width: 540px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-fluffy {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 30px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 15.5px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.35s var(--bounce), box-shadow 0.3s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--french-blue), #1d4ed8);
+      color: #ffffff;
+      box-shadow: 0 14px 28px -6px rgba(37, 99, 235, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 20px 35px -6px rgba(37, 99, 235, 0.5);
+    }
+
+    .btn-secondary {
+      background: var(--surface-white);
+      color: var(--primary-ink);
+      box-shadow: var(--shadow-fluffy);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-4px) scale(1.03);
+    }
+
+    /* Visual Interactive Card Stack on Hero Right */
+    .hero-visual {
+      position: relative;
+      height: 410px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .visual-main-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      border-radius: 36px;
+      padding: 32px;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: var(--shadow-fluffy);
+      border: 2px solid #ffffff;
+      position: relative;
+      z-index: 2;
+      animation: gentleBob 5s ease-in-out infinite alternate;
+    }
+
+    @keyframes gentleBob {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-12px); }
+    }
+
+    .word-tag {
+      display: inline-block;
+      background: var(--french-blue-soft);
+      color: var(--french-blue);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .french-phrase-display {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--primary-ink);
+    }
+
+    .english-meaning {
+      color: var(--text-soft);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .audio-sim-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--french-rose-soft);
+      color: var(--french-rose);
+      border: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: transform 0.25s var(--bounce);
+    }
+
+    .audio-sim-btn:hover {
+      transform: scale(1.06);
+    }
+
+    .floating-mini-badge {
+      position: absolute;
+      background: #ffffff;
+      padding: 14px 20px;
+      border-radius: 24px;
+      box-shadow: var(--shadow-fluffy);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 13.5px;
+      z-index: 3;
+      border: 1px solid rgba(0,0,0,0.03);
+    }
+
+    .badge-top {
+      top: 15px;
+      right: -5px;
+      animation: gentleBob 3s ease-in-out infinite alternate-reverse;
+    }
+
+    .badge-bottom {
+      bottom: 15px;
+      left: -5px;
+      animation: gentleBob 3.5s ease-in-out infinite alternate;
+    }
+
+    /* --- Live Statistics Strip --- */
+    .stats-strip {
+      background: var(--surface-white);
+      border-radius: 36px;
+      padding: 36px 28px;
+      box-shadow: var(--shadow-fluffy);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+      margin: 20px auto 80px;
+      border: 2px solid #ffffff;
+    }
+
+    .stat-box {
+      text-align: center;
+      padding: 12px;
+      border-radius: 24px;
+      transition: background-color 2.3s ease, transform 2.3s var(--bounce);
+    }
+
+    .stat-box:hover {
+      background-color: var(--bg-cream);
+      transform: translateY(-4px);
+    }
+
+    .stat-number {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--french-blue);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .stat-box:nth-child(2) .stat-number { color: var(--french-rose); }
+    .stat-box:nth-child(3) .stat-number { color: var(--mint-live); }
+
+    .stat-label {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+
+    /* --- Section Headers --- */
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 48px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.9rem, 3.5vw, 2.5rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--text-soft);
+      font-size: 1.05rem;
+    }
+
+    /* --- Fluffy Services Cards --- */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 26px;
+      margin-bottom: 90px;
+    }
+
+    .fluffy-card {
+      background: var(--surface-white);
+      border-radius: 32px;
+      padding: 34px 28px;
+      box-shadow: var(--shadow-fluffy);
+      border: 2px solid #ffffff;
+      transition: transform 0.4s var(--bounce), box-shadow 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .fluffy-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .icon-bubble {
+      width: 62px;
+      height: 62px;
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 20px;
+      transition: transform 0.35s var(--bounce);
+    }
+
+    .fluffy-card:hover .icon-bubble {
+      transform: rotate(-8deg) scale(1.1);
+    }
+
+    .bg-blue-soft { background: var(--french-blue-soft); }
+    .bg-rose-soft { background: var(--french-rose-soft); }
+    .bg-mint-soft { background: var(--mint-soft); }
+    .bg-lav-soft { background: var(--lavender-soft); }
+
+    .fluffy-card h3 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .fluffy-card p {
+      color: var(--text-soft);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .pill-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--bg-cream);
+      color: var(--primary-ink);
+    }
+
+    /* --- Interactive Live Playground (Quote Estimator + French Phrase Switcher) --- */
+    .interactive-studio {
+      background: var(--surface-white);
+      border-radius: 40px;
+      padding: 48px 36px;
+      box-shadow: var(--shadow-fluffy);
+      margin-bottom: 90px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      border: 2px solid #ffffff;
+    }
+
+    .estimator-controls {
+      background: var(--bg-cream);
+      padding: 28px;
+      border-radius: 28px;
+    }
+
+    .range-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--french-blue);
+      height: 8px;
+      border-radius: 99px;
+      cursor: pointer;
+      margin-bottom: 22px;
+    }
+
+    .service-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .mode-pill {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      background: #ffffff;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: all 0.25s var(--bounce);
+    }
+
+    .mode-pill.active {
+      background: var(--french-blue);
+      color: #ffffff;
+      transform: scale(1.05);
+    }
+
+    .live-result-banner {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      color: #ffffff;
+      padding: 22px 26px;
+      border-radius: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .live-result-banner span {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .live-result-banner strong {
+      font-size: 1.55rem;
+      color: #38bdf8;
+    }
+
+    /* --- Live Activity Ticker --- */
+    .live-ticker-wrap {
+      background: linear-gradient(90deg, var(--french-blue), #4f46e5, var(--french-rose));
+      color: #ffffff;
+      padding: 14px 0;
+      border-radius: 999px;
+      margin-bottom: 80px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.22);
+    }
+
+    .ticker-track {
+      display: flex;
+      gap: 48px;
+      white-space: nowrap;
+      animation: tickerScroll 26s linear infinite;
+      font-weight: 700;
+      font-size: 14.5px;
+    }
+
+    .ticker-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* --- Fluffy Booking Form --- */
+    .booking-section {
+      max-width: 680px;
+      margin: 0 auto 90px;
+      background: var(--surface-white);
+      padding: 44px 36px;
+      border-radius: 40px;
+      box-shadow: var(--shadow-fluffy);
+      border: 2px solid #ffffff;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 20px;
+      border: 2px solid #e4e4e7;
+      background: var(--bg-cream);
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--french-blue);
+      background: #ffffff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 36px 24px 50px;
+      color: var(--text-soft);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero,
+      .interactive-studio {
+        grid-template-columns: 1fr;
+      }
+      .hero-visual {
+        height: auto;
+        padding: 20px 0;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Soft Moving Pastel Background -->
+  <div class="ambient-canvas">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- Floating Hamburger Button -->
+  <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle navigation" aria-expanded="false">
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+  </button>
+
+  <!-- Fluffy Navigation Drawer -->
+  <nav class="nav-drawer" id="navDrawer">
+    <ul>
+      <li><a href="quick launch agencies.html"> Back to Main Site</a></li>
+      <li><a href="#services"> French Services</a></li>
+      <li><a href="#live-estimator">Live Turnaround Calc</a></li>
+      <li><a href="#book">Book a Session</a></li>
+    </ul>
+  </nav>
+  <div class="nav-overlay" id="navOverlay"></div>
+
+  <div class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div>
+        <div class="live-pill">
+          <span class="pulse-dot"></span>
+          <span id="liveStatusText">Available Today for French Projects & Coaching</span>
+        </div>
+        <h1>Speak, Translate & Thrive in <span>Effortless French</span></h1>
+        <p>
+          From natural document localization and live bilingual meetings to interactive 1-on-1 French coaching—crafted with precision, warmth, and cultural fluency.
+        </p>
+        <div class="hero-buttons">
+          <a href="#book" class="btn-fluffy btn-primary">Start a French Project </a>
+          <a href="#live-estimator" class="btn-fluffy btn-secondary">Try Live Estimator</a>
+        </div>
+      </div>
+
+      <!-- Interactive Floating Phrase Card -->
+      <div class="hero-visual">
+        <div class="floating-mini-badge badge-top">
+          <span>🇫🇷</span>
+          <span id="activeLearnersBadge">14 Active Sessions This Week</span>
+        </div>          
+
+        <div class="visual-main-card">
+          <span class="word-tag" id="phraseCategory">Expression du Jour</span>
+          <div class="french-phrase-display" id="frenchPhrase">« On y va ensemble ! »</div>
+          <p class="english-meaning" id="englishPhrase">"Let's do this together!" — Natural conversational French</p>
+          <button class="audio-sim-btn" id="nextPhraseBtn">
+            <span>🔊 Hear & Cycle Phrase</span>
+          </button>
+        </div>
+
+        <div class="floating-mini-badge badge-bottom">
+         
+          <span>Avg. Reply Time: <strong>&lt; 25 mins</strong></span>
+        </div>
+      </div>
+    </section>
+<!-- Animated Live Statistics Strip -->
+    <section class="stats-strip" id="statsSection">
+      <div class="stat-box">
+        <div class="stat-number" data-target="148000" data-suffix="+">0</div>
+        <div class="stat-label">Words Translated Accurately</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number" data-target="99" data-suffix="%">0</div>
+        <div class="stat-label">Client Satisfaction Score</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number" data-target="320" data-suffix="+">0</div>
+        <div class="stat-label">1-on-1 Coaching Hours</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number" data-target="24" data-suffix="h">0</div>
+        <div class="stat-label">Express Delivery Turnaround</div>
+      </div>
+    </section>
+
+    <!-- Live Moving Activity Ribbon -->
+    <div class="live-ticker-wrap" aria-label="Live service highlights">
+      <div class="ticker-track">
+        <span>New: DELF & TEF Exam Prep Slots Open</span>
+        <span>•</span>
+        <span>📄 Legal & Business Document Translation (EN ↔ FR)</span>
+        <span>•</span>
+        <span>🎙️ Live Zoom / Teams Bilingual Interpretation</span>
+        <span>•</span>
+        <span>💬 Conversational French Fluency Sprints</span>
+        <span>•</span>
+        <span>✨ New: DELF & TEF Exam Prep Slots Open</span>
+        <span>•</span>
+        <span>📄 Legal & Business Document Translation (EN ↔ FR)</span>
+        <span>•</span>
+        <span>🎙️ Live Zoom / Teams Bilingual Interpretation</span>
+        <span>•</span>
+        <span>💬 Conversational French Fluency Sprints</span>
+      </div>
+    </div>
+
+    <!-- Fluffy Services Grid -->
+    <section id="services">
+      <div class="section-header">
+        <h2>Snipe French Services</h2>
+        <p>Pick the exact support you need—flexible, human-crafted, and never robotic.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="fluffy-card">
+          <div class="icon-bubble bg-blue-soft">📄</div>
+          <h3>Smart Translation</h3>
+          <p>Websites, contracts, pitch decks, and articles translated between English and French with authentic tone.</p>
+          <span class="pill-tag">EN ↔ FR Certified Quality</span>
+        </div>
+
+        <div class="fluffy-card">
+          <div class="icon-bubble bg-rose-soft">🎓</div>
+          <h3>1-on-1 French Coaching</h3>
+          <p>Interactive speaking sessions, grammar clarity, and DELF/DALF/TEF exam prep tailored to your pace.</p>
+          <span class="pill-tag">Beginner to C1 Fluency</span>
+        </div>
+
+        <div class="fluffy-card">
+          <div class="icon-bubble bg-mint-soft">🎙️</div>
+          <h3>Live Interpretation</h3>
+          <p>Real-time bilingual bridge for client calls, interviews, webinars, and international negotiations.</p>
+          <span class="pill-tag">On-Demand Virtual / Live</span>
+        </div>
+
+        <div class="fluffy-card">
+          <div class="icon-bubble bg-lav-soft">✍️</div>
+          <h3>Copy Polish & Localization</h3>
+          <p>Refining existing French drafts so they sound crisp, persuasive, and native to French-speaking audiences.</p>
+          <span class="pill-tag">Same-Day Polish</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Live Turnaround & Scope Playground -->
+    <section class="interactive-studio" id="live-estimator">
+      <div>
+        <span class="word-tag">Interactive Tool</span>
+        <h2 style="font-size: 2rem; font-weight: 800; margin-bottom: 12px;">Live Project & Lesson Planner</h2>
+        <p style="color: var(--text-soft); margin-bottom: 20px;">
+          Slide to preview estimated delivery time and recommended package size in real time before booking.
+        </p>
+        <div style="display: flex; gap: 12px; align-items: center; font-size: 14px; font-weight: 700; color: var(--mint-live);">
+          <span class="pulse-dot"></span>
+          <span>Instant calculation — no waiting</span>
+        </div>
+      </div>
+
+      <div class="estimator-controls">
+        <div class="service-pills" id="modePills">
+          <button type="button" class="mode-pill active" data-mode="translation">Translation (Words)</button>
+          <button type="button" class="mode-pill" data-mode="tutoring">Coaching (Hours)</button>
+        </div>
+
+        <div class="range-header">
+          <span id="sliderLabel">Document Word Count</span>
+          <span id="sliderValueDisplay" style="color: var(--french-blue);">1,000 words</span>
+        </div>
+
+        <input type="range" id="scopeSlider" min="250" max="5000" step="250" value="1000" />
+
+        <div class="live-result-banner">
+          <div>
+            <span>Estimated Turnaround</span><br />
+            <strong id="turnaroundOutput">Within 24 Hours</strong>
+          </div>
+          <a href="#book" class="btn-fluffy btn-primary" style="padding: 12px 20px; font-size: 14px;">Lock Slot →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fluffy Inquiry Form -->
+    <section class="booking-section" id="book">
+      <div class="section-header" style="margin-bottom: 28px;">
+        <h2>Let's Talk in French or English</h2>
+        <p>Send a quick note below—you'll receive a personalized response shortly.</p>
+      </div>
+
+      <form id="frenchInquiryForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="clientName">Your Name</label>
+            <input type="text" id="clientName" placeholder="e.g. Bonface Orechi" required />
+          </div>
+          <div class="form-group">
+            <label for="clientEmail">Email Address</label>
+            <input type="email" id="clientEmail" placeholder="snipe@example.com" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="serviceType">What can I help you with?</label>
+          <select id="serviceType">
+            <option value="translation">Document / Website Translation (EN ↔ FR)</option>
+            <option value="tutoring">1-on-1 French Coaching / Exam Prep</option>
+            <option value="interpretation">Live Meeting Interpretation</option>
+            <option value="proofreading">Proofreading & Cultural Localization</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="projectDetails">Your Goals or Project Brief</label>
+          <textarea id="projectDetails" rows="4" placeholder="Tell me about your timeline, topic, or current French level..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-fluffy btn-primary" id="submitBtn" style="width: 100%; justify-content: center;">
+          Send Request
+        </button>
+      </form>
+    </section>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Bonny_snipediver tech &bull; quick launch agencies</p>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Floating Hamburger Menu Logic
+      const hamburgerBtn = document.getElementById("hamburgerBtn");
+      const navDrawer = document.getElementById("navDrawer");
+      const navOverlay = document.getElementById("navOverlay");
+      const navLinks = navDrawer ? navDrawer.querySelectorAll("a") : [];
+
+      function toggleMenu() {
+        if (!navDrawer || !hamburgerBtn || !navOverlay) return;
+        const isOpen = navDrawer.classList.toggle("open");
+        hamburgerBtn.classList.toggle("active", isOpen);
+        navOverlay.classList.toggle("open", isOpen);
+        hamburgerBtn.setAttribute("aria-expanded", isOpen);
+      }
+
+      if (hamburgerBtn) {
+        hamburgerBtn.addEventListener("click", toggleMenu);
+      }
+      if (navOverlay) {
+        navOverlay.addEventListener("click", toggleMenu);
+      }
+
+      navLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          if (navDrawer.classList.contains("open")) {
+            toggleMenu();
+          }
+        });
+      });
+
+      // 2. Interactive French Phrase Card + Web Speech Pronunciation
+      const phrases = [
+        {
+          cat: "Business French",
+          fr: "« Ravi de collaborer avec vous ! »",
+          en: "\"Delighted to collaborate with you!\" — Warm professional greeting",
+          speak: "Ravi de collaborer avec vous"
+        },
+        {
+          cat: "Everyday Fluency",
+          fr: "« C'est exactement ce qu'il faut. »",
+          en: "\"That's exactly what is needed.\" — Natural native phrasing",
+          speak: "C'est exactement ce qu'il faut"
+        },
+        {
+          cat: "Expression du Jour",
+          fr: "« Petit à petit, l'oiseau fait son nid. »",
+          en: "\"Little by little, the bird builds its nest.\" — Progress takes steady steps",
+          speak: "Petit à petit, l'oiseau fait son nid"
+        },
+        {
+          cat: "Client Meetings",
+          fr: "« Passons aux prochaines étapes. »",
+          en: "\"Let's move on to the next steps.\" — Executive meeting flow",
+          speak: "Passons aux prochaines étapes"
+        }
+      ];
+
+      let phraseIndex = 0;
+      const phraseCategory = document.getElementById("phraseCategory");
+      const frenchPhrase = document.getElementById("frenchPhrase");
+      const englishPhrase = document.getElementById("englishPhrase");
+      const nextPhraseBtn = document.getElementById("nextPhraseBtn");
+
+      function updatePhrase(speakNow = false) {
+        const item = phrases[phraseIndex];
+        if (phraseCategory) phraseCategory.textContent = item.cat;
+        if (frenchPhrase) frenchPhrase.textContent = item.fr;
+        if (englishPhrase) englishPhrase.textContent = item.en;
+
+        if (speakNow && "speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance(item.speak);
+          utterance.lang = "fr-FR";
+          utterance.rate = 0.95;
+          window.speechSynthesis.speak(utterance);
+        }
+      }
+
+      if (nextPhraseBtn) {
+        nextPhraseBtn.addEventListener("click", () => {
+          phraseIndex = (phraseIndex + 1) % phrases.length;
+          updatePhrase(true);
+        });
+      }
+
+      setInterval(() => {
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        updatePhrase(false);
+      }, 7000);
+
+      // 3. Animated Live Statistics Counter
+      const statNumbers = document.querySelectorAll(".stat-number");
+      const statsSection = document.getElementById("statsSection");
+      let statsAnimated = false;
+
+      function animateStats() {
+        if (statsAnimated) return;
+        statsAnimated = true;
+
+        statNumbers.forEach((el) => {
+          const target = parseInt(el.dataset.target, 10);
+          const suffix = el.dataset.suffix || "";
+          const duration = 1600;
+          const startTime = performance.now();
+
+          function tick(now) {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const current = Math.floor(eased * target);
+            el.textContent = current.toLocaleString() + suffix;
+
+            if (progress < 1) {
+              requestAnimationFrame(tick);
+            } else {
+              el.textContent = target.toLocaleString() + suffix;
+            }
+          }
+          requestAnimationFrame(tick);
+        });
+      }
+
+      if (statsSection) {
+        const statsObserver = new IntersectionObserver(
+          (entries) => {
+            if (entries[0].isIntersecting) {
+              animateStats();
+            }
+          },
+          { threshold: 0.3 }
+        );
+        statsObserver.observe(statsSection);
+      }
+
+      // 4. Live Interactive Turnaround & Scope Estimator
+      const modePills = document.querySelectorAll(".mode-pill");
+      const scopeSlider = document.getElementById("scopeSlider");
+      const sliderLabel = document.getElementById("sliderLabel");
+      const sliderValueDisplay = document.getElementById("sliderValueDisplay");
+      const turnaroundOutput = document.getElementById("turnaroundOutput");
+      let currentMode = "translation";
+
+      function updateEstimator() {
+        if (!scopeSlider || !sliderValueDisplay || !turnaroundOutput) return;
+        const val = parseInt(scopeSlider.value, 10);
+
+        if (currentMode === "translation") {
+          sliderValueDisplay.textContent = `${val.toLocaleString()} words`;
+          if (val <= 1250) {
+            turnaroundOutput.textContent = "Within 24 Hours ⚡";
+          } else if (val <= 3000) {
+            turnaroundOutput.textContent = "2 – 3 Business Days";
+          } else {
+            turnaroundOutput.textContent = "4 – 5 Business Days";
+          }
+        } else {
+          sliderValueDisplay.textContent = `${val} ${val === 1 ? "hour" : "hours"} / month`;
+          if (val <= 4) {
+            turnaroundOutput.textContent = "1 Session / Week Plan";
+          } else if (val <= 12) {
+            turnaroundOutput.textContent = "2–3 Sessions / Week Intensive";
+          } else {
+            turnaroundOutput.textContent = "Daily Fluency Immersion";
+          }
+        }
+      }
+
+      modePills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          modePills.forEach((p) => p.classList.remove("active"));
+          pill.classList.add("active");
+          currentMode = pill.dataset.mode;
+
+          if (currentMode === "translation") {
+            if (sliderLabel) sliderLabel.textContent = "Document Word Count";
+            scopeSlider.min = 250;
+            scopeSlider.max = 5000;
+            scopeSlider.step = 250;
+            scopeSlider.value = 1000;
+          } else {
+            if (sliderLabel) sliderLabel.textContent = "Monthly Coaching Hours";
+            scopeSlider.min = 1;
+            scopeSlider.max = 20;
+            scopeSlider.step = 1;
+            scopeSlider.value = 4;
+          }
+          updateEstimator();
+        });
+      });
+
+      if (scopeSlider) {
+        scopeSlider.addEventListener("input", updateEstimator);
+        updateEstimator();
+      }
+
+      // 5. WhatsApp Form Routing (+254783227612)
+      const form = document.getElementById("frenchInquiryForm");
+      const submitBtn = document.getElementById("submitBtn");
+      const WHATSAPP_NUMBER = "254783227612";
+
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+
+          const name = document.getElementById("clientName").value.trim();
+          const email = document.getElementById("clientEmail").value.trim();
+          const serviceSelect = document.getElementById("serviceType");
+          const serviceLabel = serviceSelect.options[serviceSelect.selectedIndex].text;
+          const details = document.getElementById("projectDetails").value.trim();
+
+          const messageText = [
+            "Bonjour! New French Services Inquiry:",
+            `• Name: ${name}`,
+            `• Email: ${email}`,
+            `• Service: ${serviceLabel}`,
+            `• Details: ${details}`
+          ].join("\n");
+
+          const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(messageText)}`;
+          window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+
+          if (submitBtn) {
+            submitBtn.textContent = "Opened in WhatsApp ✓";
+            submitBtn.style.background = "linear-gradient(135deg, #10b981, #059669)";
+          }
+          form.reset();
+
+          setTimeout(() => {
+            if (submitBtn) {
+              submitBtn.textContent = "Send Request ✨";
+              submitBtn.style.background = "";
+            }
+          }, 4000);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
