@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickLaunch Agencies | Smart Web Solutions</title>
+    
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS VARIABLES & THEME SETUP --- */
+        :root {
+            --primary: #0057ff;
+            --accent: #ff2bf1;
+            --bg-dark: #ffb380;
+            --text-main: #15ff4d#16aff;
+            --text-muted: #085d24;
+            
+            /* Glassmorphism Styles */
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-bg-hover: rgba(255, 255, 255, 0.07);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(139, 92, 246, 0.15) 0%, transparent 40%);
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        section { padding: 6rem 0; }
+        .text-center { text-align: center; }
+        
+        .section-title { 
+            font-size: 2.5rem; 
+            font-weight: 800; 
+            margin-bottom: 0.75rem; 
+            background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .section-subtitle { color: var(--text-muted); margin-bottom: 3.5rem; font-size: 1.1rem; }
+
+        /* --- GLASSMORPHISM CARD CLASS --- */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: var(--glass-shadow);
+            transition: var(--transition);
+        }
+
+        .glass-card:hover {
+            background: var(--glass-bg-hover);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6), 0 0 20px var(--primary-glow);
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.9rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .btn-glow {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #fff;
+            box-shadow: 0 0 25px var(--primary-glow);
+        }
+
+        .btn-glow:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 35px rgba(139, 92, 246, 0.6);
+            opacity: 0.95;
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: #fff;
+            box-shadow: 0 0 25px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 35px rgba(37, 211, 102, 0.5);
+            opacity: 0.95;
+        }
+
+        /* --- NAVIGATION --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(9, 13, 22, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 75px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span { color: var(--primary); }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover { color: var(--text-main); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding-top: 11rem;
+            padding-bottom: 7rem;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 50px;
+            color: var(--primary);
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 680px;
+            margin: 0 auto 2.5rem;
+        }
+
+        /* --- WHY CHOOSE US SECTION --- */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .feature-card {
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1.5rem;
+            border-radius: 14px;
+            background: rgba(59, 130, 246, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .feature-card h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.75rem; }
+        .feature-card p { color: var(--text-muted); font-size: 0.95rem; }
+
+        /* --- PRICING SECTION --- */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .price-card {
+            padding: 2.5rem 1.75rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .price-card h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; }
+        
+        .price { 
+            font-size: 2rem; 
+            font-weight: 800; 
+            color: #fff; 
+            margin: 1.25rem 0; 
+        }
+
+        .price span { 
+            font-size: 0.9rem; 
+            color: var(--text-muted); 
+            display: block; 
+            font-weight: 400; 
+            margin-top: 0.2rem;
+        }
+
+        .price-card p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+
+        /* --- CONTACT FORM --- */
+        .contact-form {
+            max-width: 650px;
+            margin: 0 auto;
+            padding: 3rem;
+        }
+
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; font-size: 0.95rem; }
+        
+        .form-group input, 
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.9rem 1.1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            font-size: 1rem;
+            color: var(--text-main);
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus, 
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        .form-group select option {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+        }
+
+        /* --- FLOATING WHATSAPP CTA --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 15px 30px rgba(37, 211, 102, 0.6);
+        }
+
+        footer {
+            border-top: 1px solid var(--glass-border);
+            padding: 2.5rem 0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+            .contact-form { padding: 1.75rem; }
+        }
+        /* Hamburger Button */
+.hamburger-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1001; /* Keeps it above everything else */
+  width: 50px;
+  height: 50px;
+  background-color: #1a1a1a;
+  border: none;
+  border-radius: 50%; /* Makes it a clean floating circle */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.hamburger-btn:hover {
+  background-color: #333333;
+  transform: scale(1.05);
+}
+
+/* Hamburger */
+.hamburger-btn .bar {
+  width: 24px;
+  height: 2.5px;
+  background-color: #ffffff;
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Animate into an 'X' when active */
+.hamburger-btn.active .bar:nth-child(1) {
+  transform: translateY(7.5px) rotate(45deg);
+}
+
+.hamburger-btn.active .bar:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger-btn.active .bar:nth-child(3) {
+  transform: translateY(-7.5px) rotate(-45deg);
+}
+
+/* Slide-out */
+.nav-drawer {
+  position: fixed;
+  top: 0;
+  right: -280px; /* Hidden off-screen by default */
+  width: 260px;
+  height: 100vh;
+  background-color: #1a1a1a;
+  z-index: 1000;
+  padding-top: 90px;
+  box-shadow: -4px 0 15px rgba(0, 0, 0, 0.3);
+  transition: right 0.3s ease-in-out;
+}
+
+.nav-drawer.open {
+  right: 0;
+}
+
+.nav-drawer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-drawer li a {
+  display: block;
+  padding: 15px 30px;
+  color: #ffffff;
+  text-decoration: none;
+  font-family: sans-serif;
+  font-size: 18px;
+  transition: background-color 0.2s ease;
+}
+
+.nav-drawer li a:hover {
+  background-color: #333333;
+}
+
+/* Background Overlay */
+.nav-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.nav-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+/* Prevent scrolling while cookie gate is active */
+body.cookie-locked {
+  overflow: hidden;
+}
+
+/* Full-screen blurred backdrop blocking site content */
+.cookie-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000; /* Above hamburger button and nav drawer */
+  background-color: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.cookie-backdrop.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Cookie Notification Card */
+.cookie-modal {
+  background-color: #ffffff;
+  color: #1a1a1a;
+  max-width: 460px;
+  width: 100%;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  font-family: sans-serif;
+  text-align: center;
+}
+
+.cookie-modal h2 {
+  margin: 0 0 12px;
+  font-size: 22px;
+}
+
+.cookie-modal p {
+  margin: 0 0 24px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #4a4a4a;
+}
+
+.cookie-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cookie-btn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.cookie-btn.accept {
+  background-color: #1a1a1a;
+  color: #ffffff;
+}
+
+.cookie-btn.accept:hover {
+  background-color: #333333;
+}
+
+.cookie-btn.essential {
+  background-color: #eaeaea;
+  color: #1a1a1a;
+}
+
+.cookie-btn.essential:hover {
+  background-color: #dcdcdc;
+}
+
+    </style>
+</head>
+<body>
+<!--Hamburger Button -->
+<button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle navigation" aria-expanded="false">
+  <span class="bar"></span>
+  <span class="bar"></span>
+  <span class="bar"></span>
+</button>
+
+<!-- Slide-out Navigation Menu -->
+<nav class="nav-drawer" id="navDrawer">
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="french-services.html">French Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+<!-- Dark Overlay (closes menu when clicked) -->
+<div class="nav-overlay" id="navOverlay"></div>
+
+<!-- Cookie Consent Gate -->
+<div class="cookie-backdrop" id="cookieBackdrop" role="dialog" aria-modal="true" aria-labelledby="cookieTitle">
+  <div class="cookie-modal">
+    <h2 id="cookieTitle">We Value Your Privacy</h2>
+    <p>
+      We use cookies to enhance your browsing experience, analyze site traffic, and serve personalized content. Please accept our cookies to continue reading the site.
+    </p>
+    <div class="cookie-actions">
+      <button class="cookie-btn accept" id="acceptCookiesBtn">Accept All Cookies</button>
+      <button class="cookie-btn essential" id="essentialCookiesBtn">Essential only</button>
+    </div>
+  </div>
+</div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo"><i class="fa-solid fa-bolt"></i> QuickLaunch<span>.</span></a>
+            <ul class="nav-links">
+               <button class="btn btn-glow btn-glow:hover" > <li><a href="#features">Why Us</a></li></button>
+                <button class="btn btn-glow btn-glow:hover" ><li><a href="#pricing">Pricing</a></li></button>
+                <button class="btn btn-glow btn-glow:hover" ><li><a href="#contact">Get Started</a></li></button>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-badge"><i class="fa-solid fa-rocket"></i> Quick launch agencies</div>
+            <h1>Modern Websites Built For Next-Gen Brands</h1>
+            <p>Custom-coded, mobile-responsive web platforms built for speed and results. Complete with domain, SSL security, and 1-year fast cloud hosting.</p>
+            <a href="#contact" class="btn btn-glow">Start Your Project <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+    </section>
+            
+    <!-- WHY CHOOSE US SECTION -->
+    <section id="features">
+        <div class="container">
+            <h2 class="section-title text-center">Why Work With Us</h2>
+            <p class="section-subtitle text-center">We build clean, high-performance web experiences tailored for modern businesses.</p>
+
+            <div class="features-grid">
+                <div class="glass-card feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
+                    <h3>48-Hour Delivery</h3>
+                    <p>Rapid setup and deployment so your brand goes live without standard agency waiting times.</p>
+                </div>
+                <div class="glass-card feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                    <h3>Mobile-First Layouts</h3>
+                    <p>Fully optimized to look crisp and feel seamless across smartphones, tablets, and desktops.</p>
+                </div>
+                <div class="glass-card feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h3>Turnkey Security</h3>
+                    <p>Includes free SSL encryption certificates, domain setup, and high-speed hosting configuration.</p>
+                </div>
+                <div class="glass-card feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-comments"></i></div>
+                    <h3>Direct Lead Connect</h3>
+                    <p>Integrated floating WhatsApp links and instant contact form routing direct to your phone and WhatsApp.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING SECTION -->
+    <section id="pricing">
+        <div class="container">
+            <h2 class="section-title text-center">Transparent Pricing</h2>
+            <p class="section-subtitle text-center">All-inclusive pricing with zero hidden development charges.</p>
+
+            <div class="pricing-grid">
+                <div class="glass-card price-card">
+                    <h3>Landing Page</h3>
+                    <div class="price">KES 12,000 <span>or $115</span></div>
+                    <p>Single scrollable page for product launches, events & micro-businesses.</p>
+                    <a href="#contact" class="btn btn-glow" style="width: 100%;">Select Plan</a>
+                </div>
+                <div class="glass-card price-card">
+                    <h3>Business Site</h3>
+                    <div class="price">KES 23,500 <span>or $235</span></div>
+                    <p>Up to 5 custom pages designed for growing businesses & SMEs.</p>
+                    <a href="#contact" class="btn btn-glow" style="width: 100%;">Select Plan</a>
+                </div>
+                <div class="glass-card price-card">
+                    <h3>E-Commerce</h3>
+                    <div class="price">KES 43,500 <span>or $435</span></div>
+                    <p>Online store with shopping cart, products & payment gateway support.</p>
+                    <a href="#contact" class="btn btn-glow" style="width: 100%;">Select Plan</a>
+                </div>
+                <div class="glass-card price-card">
+                    <h3>Web App / Portal</h3>
+                    <div class="price">KES 78,500 <span>or $785</span></div>
+                    <p>Custom dynamic platform, client portal logins & database infrastructure.</p>
+                    <a href="#contact" class="btn btn-glow" style="width: 100%;">Select Plan</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT FORM SECTION -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title text-center">Get Started Today</h2>
+            <p class="section-subtitle text-center">Fill out the details below to send your request directly to our WhatsApp.</p>
+
+            <form id="whatsappForm" onsubmit="sendToWhatsApp(event)" class="glass-card contact-form">
+                
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" required placeholder="e.g. snipe diver">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" required placeholder="snipe@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="package">Preferred Package</label>
+                    <select id="package" required>
+                        <option value="Landing Page (KES 12,000 / $115)">Landing Page (KES 12,000 / $115)</option>
+                        <option value="Business Site (KES 23,500 / $235)">Business Site (KES 23,500 / $235)</option>
+                        <option value="E-Commerce (KES 43,500 / $435)">E-Commerce (KES 43,500 / $435)</option>
+                        <option value="Web App / Portal (KES 78,500 / $785)">Web App / Portal (KES 78,500 / $785)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Project Brief & Details</label>
+                    <textarea id="message" rows="4" required placeholder="Tell us about your business goals and design requirements..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-whatsapp" style="width: 100%;">
+                    Send via WhatsApp <i class="fa-brands fa-whatsapp"></i>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FLOATING WHATSAPP CTA BUTTON -->
+    <a href="https://wa.me/254783227612?text=Hi%20QuickLaunch,%20I'm%20interested%20in%20a%20website%20package." 
+       class="whatsapp-float" 
+       target="_blank" 
+       title="Chat with us on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container text-center">
+            <p>&copy; 2026 QuickLaunch Agencies. Built for fast execution</p>
+            <p>built and designed by Bonface </p>
+            <p>contact developer:+254783227612</p>
+            <p>2026</p>
+        </div>
+    </footer>
+
+    <!-- SCRIPT FOR FORM TO WHATSAPP -->
+    <script>
+        function sendToWhatsApp(event) {
+            event.preventDefault(); // Prevents page reload
+
+            // Target Phone Number
+            const phoneNumber = "254783227612";
+
+            // Get form values
+            const name = document.getElementById("name").value;
+            const email = document.getElementById("email").value;
+            const selectedPackage = document.getElementById("package").value;
+            const message = document.getElementById("message").value;
+
+            // Build formatted WhatsApp message string
+            const formattedMessage = `*New Website Project Request*%0A%0A` +
+                `*Name:* ${encodeURIComponent(name)}%0A` +
+                `*Email:* ${encodeURIComponent(email)}%0A` +
+                `*Package:* ${encodeURIComponent(selectedPackage)}%0A` +
+                `*Project Brief:* ${encodeURIComponent(message)}`;
+
+            // Create WhatsApp URL
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${formattedMessage}`;
+
+            // Open WhatsApp in a new tab
+            window.open(whatsappUrl, "_blank");
+        }
+        document.addEventListener("DOMContentLoaded", () => {
+  const hamburgerBtn = document.getElementById("hamburgerBtn");
+  const navDrawer = document.getElementById("navDrawer");
+  const navOverlay = document.getElementById("navOverlay");
+  const navLinks = navDrawer.querySelectorAll("a");
+
+  function toggleMenu() {
+    const isOpen = navDrawer.classList.toggle("open");
+    hamburgerBtn.classList.toggle("active", isOpen);
+    navOverlay.classList.toggle("open", isOpen);
+    hamburgerBtn.setAttribute("aria-expanded", isOpen);
+  }
+
+  hamburgerBtn.addEventListener("click", toggleMenu);
+  navOverlay.addEventListener("click", toggleMenu);
+
+  // Close the menu automatically when a link is clicked
+  navLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      if (navDrawer.classList.contains("open")) {
+        toggleMenu();
+      }
+    });
+  });
+});
+  // --- Cookie Consent Logic ---
+  const cookieBackdrop = document.getElementById("cookieBackdrop");
+  const acceptCookiesBtn = document.getElementById("acceptCookiesBtn");
+  const essentialCookiesBtn = document.getElementById("essentialCookiesBtn");
+
+  // Check if the user has already made a cookie choice
+  const cookieConsent = localStorage.getItem("siteCookieConsent");
+
+  if (cookieConsent) {
+    // Hide immediately if already accepted
+    cookieBackdrop.classList.add("hidden");
+  } else {
+    // Lock scrolling until accepted
+    document.body.classList.add("cookie-locked");
+  }
+
+  function handleCookieChoice(choice) {
+    localStorage.setItem("siteCookieConsent", choice);
+    cookieBackdrop.classList.add("hidden");
+    document.body.classList.remove("cookie-locked");
+  }
+
+  acceptCookiesBtn.addEventListener("click", () => handleCookieChoice("all"));
+  essentialCookiesBtn.addEventListener("click", () => handleCookieChoice("essential"));
+  
+    </script>
+
+</body>
+</html>
